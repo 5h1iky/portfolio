@@ -18,7 +18,7 @@
      ⑥ contacts   联系方式 + 页脚
      ⑦ site       浏览器标题
 
-   ── 内容来源与核对日期：2026-10-01 ────────────────────────────────────
+   ── 内容来源与核对日期：2026-10-22 ────────────────────────────────────
      本文件里的数字、版本号、链接都是当天从各平台实际抓取的。
      它们会过期，尤其下面这几项，更新方法写在对应位置：
        · 项目版本号 / release 大小  → GitHub 仓库的 Releases 页
@@ -60,9 +60,9 @@ export const hero = {
   // 首屏右边的「最近在做」清单。不要这块就写 []
   // ⚠️ 每条都要是真的。写上去就等于对外承诺"我最近在做这个"。
   now: [
-    { text: '腕上音符', note: 'v0.8.1', href: '#work' },
+    { text: '腕上音符', note: 'v0.8.3', href: '#work' },
     { text: '腕能图库', note: 'v1.0.0', href: '#work' },
-    { text: 'SAChat', note: 'v2.1.2', href: '#work' },
+    { text: 'SAChat', note: 'v2.1.3', href: '#work' },
   ],
 
   // 首屏那两个按钮。不要按钮就写 []
@@ -74,11 +74,11 @@ export const hero = {
   // 首屏底部的三格统计。数字必须是真的，来源写在 source 里，会显示在下方。
   // 不要这块就写 []。改完记得把 checked 改成今天。
   stats: [
-    { label: '开源项目', value: '4', note: 'GitHub 公开仓库' },
+    { label: '开源项目', value: '5', note: 'GitHub 公开仓库' },
     { label: '手表端应用', value: '2', note: '安卓手表' },
     { label: '自制关卡', value: '16', note: '冰与火之舞' },
   ],
-  statsChecked: '2026-10-01',
+  statsChecked: '2026-10-22',
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -107,9 +107,9 @@ export const projects = [
     tags: ['Java', 'Android', 'Wear OS', 'WebView', 'Rhino', 'GPL-3.0'],
     meta: [
       { k: '平台', v: 'Android 5.0+' },
-      { k: '最新版本', v: 'v0.8.1' },
-      { k: '安装包', v: '6.26 MB' },
-      { k: '更新于', v: '2026-10-01' },
+      { k: '最新版本', v: 'v0.8.3' },
+      { k: '安装包', v: '6.27 MB' },
+      { k: '更新于', v: '2026-10-17' },
       { k: '协议', v: 'GPL-3.0' },
       { k: '实机', v: 'OPPO Watch 3' },
     ],
@@ -201,14 +201,14 @@ export const projects = [
     subname: 'Simple-Ai-Chat',
     summary: '一个轻量、开源、纯本地的 Android AI 聊天应用。',
     description:
-      '支持自定义 API Key 接入任意 OpenAI 兼容接口，也内置了免费模型，不需要密钥就能直接开始对话。功能上做得比较深：结构化角色卡有 27 个字段，世界设定对标 SillyTavern（整词匹配、正则触发、次级关键词 AND/ANY/NOT、触发概率、token 预算），还能直接导入导出酒馆生态的 JSON 和 TavernV2V3 PNG 角色卡。数据全部存在本机，不上传任何服务器。v2.1.2 把附件上传改成标准做法（文件作为独立内容块发送，不再被拼进消息正文），免费模型列表也改成动态获取，提供商下架模型后不会再显示已经失效的选项。',
+      '支持自定义 API Key 接入任意 OpenAI 兼容接口，也内置了免费模型，不需要密钥就能直接开始对话。功能上做得比较深：结构化角色卡有 27 个字段，世界设定对标 SillyTavern（整词匹配、正则触发、次级关键词 AND/ANY/NOT、触发概率、token 预算），还能直接导入导出酒馆生态的 JSON 和 TavernV2V3 PNG 角色卡。数据全部存在本机，不上传任何服务器。v2.1.3 按 68 项审计报告集中修了一轮缺陷，头像显示、流式回复截断、世界书预算裁剪、重试丢附件这些长期问题都已修复。',
     status: '持续维护',
     tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android', 'MIT'],
     meta: [
       { k: '平台', v: 'Android 7.0+' },
-      { k: '最新版本', v: 'v2.1.2' },
-      { k: '安装包', v: '14.92 MB' },
-      { k: '更新于', v: '2026-09-12' },
+      { k: '最新版本', v: 'v2.1.3' },
+      { k: '安装包', v: '14.98 MB' },
+      { k: '更新于', v: '2026-10-10' },
       { k: '协议', v: 'MIT' },
       { k: '界面语言', v: '中文 / English' },
     ],
@@ -238,10 +238,55 @@ export const projects = [
   },
 
   {
+    name: 'SCPSL 地图工具',
+    subname: 'SCPSL-Map-Overlay',
+    summary: 'SCP:SL 的离线地图覆盖层：敲一次 seed，整局设施地图悬浮在游戏画面上。',
+    // ⚠️ 与 Northwood Studios 无关的非官方工具。README 里的「设计边界」三条禁令
+    //    （不读内存 / 不注入 / 不联网）是这个项目的核心卖点，写卡片时保持原话。
+    description:
+      '进游戏聊天框敲一次 seed，整局的设施地图、48 个点位和路线指引就以置顶、半透明、鼠标穿透的窗口悬浮在游戏画面上。地图完全离线生成（一局布局 6–7 ms），用的是游戏内 SCP-079 地图同款的官方房间图标，路线贴着地形走、绝不穿墙。只读取游戏自己写的日志，不读内存、不注入、不联网、不做实时定位。Electron + JavaScript，Apache-2.0。',
+    status: '持续维护',
+    tags: ['Electron', 'JavaScript', 'Windows', '桌面工具', 'Apache-2.0'],
+    meta: [
+      { k: '平台', v: 'Windows' },
+      { k: '最新版本', v: 'v0.3.1' },
+      { k: '安装包', v: '89.75 MB' },
+      { k: '更新于', v: '2026-10-17' },
+      { k: '协议', v: 'Apache-2.0' },
+      { k: '实时定位', v: '无（刻意不做）' },
+    ],
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/5h1iky/SCPSL-Map-Overlay' },
+      { label: '下载安装包', href: 'https://github.com/5h1iky/SCPSL-Map-Overlay/releases' },
+    ],
+    highlights: [
+      '真实地形地图：SCP-079 同款官方房间图标，走廊与异形房都是真实形状',
+      '路线指引：6 条内置 + 自定义路线，贴着地形走、跨层带电梯提示',
+      '48 个 POI 分类上色，悬停查房显示名称 / 分区 / prefab / 坐标',
+      '置顶 + 半透明 + 鼠标穿透，多显示器自选，换图自动跟局',
+      '离线生成一局布局 6–7 ms，种子历史最近 20 局一键回看',
+      '设计边界：不读内存、不注入、不联网、不做实时定位',
+    ],
+    // 仓库 docs/ 里的预览图是 1920×1080 截屏，内容集中在左上角，
+    // 已按内容边界裁掉纯黑区域再压缩（裁剪脚本见本次提交说明）。
+    // 各图裁剪后尺寸不同，所以每张单独写 ratio。
+    shots: {
+      dir: 'screenshots/scpsl',
+      ratio: '640 / 666',
+      items: [
+        { file: 'preview-lcz.jpg', alt: '轻收容区地图与跨区路线' },
+        { file: 'preview-hcz.jpg', alt: '重收容区地图与路线', ratio: '512 / 692' },
+        { file: 'preview-all.jpg', alt: '全设施视图 · 跨层路线', ratio: '353 / 490' },
+        { file: 'settings-window.jpg', alt: '设置窗口', ratio: '640 / 460' },
+      ],
+    },
+  },
+
+  {
     name: 'osu! 谱面',
     subname: 'beatmapping',
     summary: '两张 osu! 谱面，从选曲到每个难度都是自己做的。',
-    // ⚠️ 这一段的数字是 2026-10-01 从谱面页面实测的（脚本：tools/parse-osu-beatmap.py）。
+    // ⚠️ 这一段的数字是 2026-10-22 从谱面页面实测的（脚本：tools/parse-osu-beatmap.py）。
     // 旧的"5 个难度 / 10 个难度"是错的 —— 那两页会同时嵌入 mania/taiko 的预览难度，
     // 直接数页面上的难度会被重复计数，实际是 3 和 5。
     description:
@@ -262,7 +307,7 @@ export const projects = [
       '月が綺麗ねと言われたい！：3 个难度（含 4K mania）· BPM 160 · 147 秒',
       'Ravings：5 个难度（normal → Extra 6.67★）· BPM 135 · 114 秒',
       '两张的每个难度都是本人制作，没有 guest 难度',
-      'Ravings 是崩坏：星穹铁道曲目，已被游玩 355 次',
+      'Ravings 是崩坏：星穹铁道曲目，已被游玩 413 次',
     ],
     shots: null,
   },
@@ -352,9 +397,9 @@ export const downloads = {
       items: [
         {
           name: '腕上音符',
-          size: '6.26 MB',
-          date: '2026-10-01',
-          note: 'v0.8.1',
+          size: '6.27 MB',
+          date: '2026-10-17',
+          note: 'v0.8.3',
           file: 'https://github.com/5h1iky/wanshang-yinfu/releases',
         },
         {
@@ -366,9 +411,9 @@ export const downloads = {
         },
         {
           name: 'SAChat',
-          size: '14.92 MB',
-          date: '2026-09-12',
-          note: 'v2.1.2',
+          size: '14.98 MB',
+          date: '2026-10-10',
+          note: 'v2.1.3',
           file: 'https://github.com/5h1iky/Simple-Ai-Chat/releases',
         },
       ],
@@ -400,14 +445,14 @@ export const about = {
   // 不想显示这块，把下面 enabled 改成 false 即可。
   osuStats: {
     enabled: true,
-    checked: '2026-10-01',
+    checked: '2026-10-22',
     handle: '5h1iky',
     href: 'https://osu.ppy.sh/users/39723694',
     items: [
-      { label: '全球排名', value: '#455,938' },
+      { label: '全球排名', value: '#463,569' },
       { label: 'pp', value: '2,182' },
       { label: '准确率', value: '90.51%' },
-      { label: '游玩次数', value: '2,372' },
+      { label: '游玩次数', value: '2,373' },
       { label: '等级', value: '68' },
       { label: '入坑', value: '2026-05-04' },
     ],
@@ -448,7 +493,7 @@ export const contacts = {
       platform: 'B站',
       handle: '明日awo',
       href: 'https://space.bilibili.com/432122433',
-      note: '2,562 关注者',
+      note: '2,588 关注者',
     },
     {
       platform: 'osu!',

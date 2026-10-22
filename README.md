@@ -2,14 +2,14 @@
 
 > 项目位置：`D:\www\portfolio`
 > 当前状态：**已上线 → https://5h1iky.github.io/portfolio/**
-> 最后更新：2026-10-01（整站视觉重做 + 内容补到 5 件作品）
+> 最后更新：2026-10-22（数据核对更新 + 新增 SCPSL 地图工具作品卡）
 
 ---
 
 ## 这是什么
 
 一个静态的个人作品集网站，展示制作者的项目作品：
-**3 个 Android 应用 + 2 张 osu! 谱面 + 16 个冰与火之舞自制关卡**。
+**3 个 Android 应用 + 1 个 Windows 桌面工具 + 2 张 osu! 谱面 + 16 个冰与火之舞自制关卡**。
 
 **改文字、加作品都不需要懂 React**——所有内容集中在 `src/data/profile.js`
 一个文件里，改法见 **[docs/EDITING.md](docs/EDITING.md)**。
@@ -148,7 +148,7 @@ D:\www\portfolio\
 │     ├─ Screenshots                             截图横滑 + 点开放大
 │     ├─ About / Contact                         关于与联系方式
 │     └─ Section / Reveal / Icon / ScrollProgress  共用件
-├─ public\screenshots\        App 截图（3 个应用共 15 张）
+├─ public\screenshots\        App 截图（3 个应用 + SCPSL，共 19 张）
 ├─ tools\                     开发辅助脚本（见下）
 └─ docs\                      文档
 ```
@@ -224,13 +224,14 @@ D:\www\portfolio\
 4. **只用网名 `5h1iky`，不要头像。**
 5. **纯中文**，深色模式跟随系统，不做博客。
 
-## 内容现状（2026-10-01）
+## 内容现状（2026-10-22）
 
 | 作品 | 类型 | 版本 / 规模 |
 |---|---|---|
-| 腕上音符 | 安卓手表抖音客户端 | v0.8.1 · Java · GPL-3.0 |
+| 腕上音符 | 安卓手表抖音客户端 | v0.8.3 · Java · GPL-3.0 |
 | 腕能图库 | 安卓手表图库 + WiFi 互传 | v1.0.0 · Kotlin · MIT |
-| SAChat | 安卓 AI 聊天应用 | v2.1.2 · Kotlin + Compose · MIT |
+| SAChat | 安卓 AI 聊天应用 | v2.1.3 · Kotlin + Compose · MIT |
+| SCPSL 地图工具 | Windows 桌面工具（Electron） | v0.3.1 · JavaScript · Apache-2.0 |
 | osu! 谱面 | 谱面创作 | 2 张 · 8 个难度 |
 | 冰与火之舞关卡 | 关卡创作 | 16 个 · 2023–2026 |
 
