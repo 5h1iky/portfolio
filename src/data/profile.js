@@ -18,8 +18,8 @@
      ⑥ contacts   联系方式 + 页脚
      ⑦ site       浏览器标题
 
-   ── 内容来源与核对日期：2026-10-22 ────────────────────────────────────
-     本文件里的数字、版本号、链接都是当天从各平台实际抓取的。
+   ── 内容来源与核对日期：2026-12-27 ────────────────────────────────────
+     本文件里的数字、版本号、链接都是当天从各平台实际抓取的（osu! 因 403 沿用 2026-10-22 快照）。
      它们会过期，尤其下面这几项，更新方法写在对应位置：
        · 项目版本号 / release 大小  → GitHub 仓库的 Releases 页
        · osu! 数据                  → osu! 个人主页
@@ -60,9 +60,9 @@ export const hero = {
   // 首屏右边的「最近在做」清单。不要这块就写 []
   // ⚠️ 每条都要是真的。写上去就等于对外承诺"我最近在做这个"。
   now: [
-    { text: '腕上音符', note: 'v0.8.3', href: '#work' },
-    { text: '腕能图库', note: 'v1.0.0', href: '#work' },
-    { text: 'SAChat', note: 'v2.1.3', href: '#work' },
+    { text: '腕上音符', note: 'v0.9.5fix1', href: '#work' },
+    { text: '拾光课表', note: 'v1.1.2', href: '#work' },
+    { text: 'SCPSL 地图工具', note: 'v0.3.4', href: '#work' },
   ],
 
   // 首屏那两个按钮。不要按钮就写 []
@@ -74,11 +74,11 @@ export const hero = {
   // 首屏底部的三格统计。数字必须是真的，来源写在 source 里，会显示在下方。
   // 不要这块就写 []。改完记得把 checked 改成今天。
   stats: [
-    { label: '开源项目', value: '5', note: 'GitHub 公开仓库' },
-    { label: '手表端应用', value: '2', note: '安卓手表' },
+    { label: '开源项目', value: '6', note: 'GitHub 公开仓库' },
+    { label: '手表端应用', value: '3', note: '安卓手表' },
     { label: '自制关卡', value: '16', note: '冰与火之舞' },
   ],
-  statsChecked: '2026-10-22',
+  statsChecked: '2026-12-27',
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -100,16 +100,16 @@ export const projects = [
   {
     name: '腕上音符',
     subname: 'wanshang-yinfu',
-    summary: '安卓手表上的轻量抖音客户端，刷视频、回私信，抬腕即达。',
+    summary: '安卓手表上的轻量抖音客户端，刷视频、看直播、回私信，抬腕即达。',
     description:
       '给手表这种小屏设备重新做了一遍信息架构：单行页头、圆屏边距百分比可调、表冠滚动、界面缩放与字体大小独立调节，没有手势和按键的设备也能完整操作。技术上做得比较讲究——读取类请求走原生接口直连（App 内跑 JS 引擎算签名，零后端、快首屏、省电），写入类操作走 App 内的 WebView 引擎（交给官方页面 SDK 处理签名与风控），在"协议复刻风险"和"手表性能基线"之间取了个平衡。',
     status: '持续维护',
     tags: ['Java', 'Android', 'Wear OS', 'WebView', 'Rhino', 'GPL-3.0'],
     meta: [
       { k: '平台', v: 'Android 5.0+' },
-      { k: '最新版本', v: 'v0.8.3' },
-      { k: '安装包', v: '6.27 MB' },
-      { k: '更新于', v: '2026-10-17' },
+      { k: '最新版本', v: 'v0.9.5fix1' },
+      { k: '安装包', v: '7.03 MB' },
+      { k: '更新于', v: '2026-12-27' },
       { k: '协议', v: 'GPL-3.0' },
       { k: '实机', v: 'OPPO Watch 3' },
     ],
@@ -120,11 +120,11 @@ export const projects = [
       { label: '下载 APK', href: 'https://github.com/5h1iky/wanshang-yinfu/releases' },
     ],
     highlights: [
-      '刷视频：上下滑切换、预加载缓冲、H.264 / 540p 省流选档',
-      '全屏播放：双指缩放 1x–5x、放大后单指拖动、手动旋转',
-      '私信：会话列表、文字收发、4 个槽位可自编的快捷回复',
-      '手表适配：圆屏边距百分比可调、表冠滚动、无按键设备完整可用',
-      '会话只存本机，无广告、无统计 SDK、不上传任何账号信息',
+      '刷视频与直播：毛玻璃自绘播放控件、上下滑续拉、多档画质与 HLS/FLV 直播',
+      '全屏播放：双指缩放 1x–5x、放大后单指拖动、手动旋转、双击 ±10s',
+      '评论与私信：纯原生加载评论与楼中楼、富媒体私信与 4 槽位快捷回复',
+      '多种登录与适配：网页/局域网扫码传 Cookie 登录，圆屏边距与缩放独立可调',
+      '纯 Java 零 .so（32/64 位通吃），无广告、无统计 SDK，会话仅存本机',
     ],
     // 372×430 的手表实机截图，比例约 0.865。
     // ⚠️ 03 是全屏播放页，它是**横屏**（430×372），跟同组其它图方向相反，
@@ -197,18 +197,48 @@ export const projects = [
   },
 
   {
-    name: 'SAChat',
-    subname: 'Simple-Ai-Chat',
-    summary: '一个轻量、开源、纯本地的 Android AI 聊天应用。',
+    name: '拾光课表',
+    subname: 'LumiClass',
+    summary: '手表 × 手机双端高中课程表，流光极光 / 纯黑 OLED 主题与全局无损缩放。',
     description:
-      '支持自定义 API Key 接入任意 OpenAI 兼容接口，也内置了免费模型，不需要密钥就能直接开始对话。功能上做得比较深：结构化角色卡有 27 个字段，世界设定对标 SillyTavern（整词匹配、正则触发、次级关键词 AND/ANY/NOT、触发概率、token 预算），还能直接导入导出酒馆生态的 JSON 和 TavernV2V3 PNG 角色卡。数据全部存在本机，不上传任何服务器。v2.1.3 按 68 项审计报告集中修了一轮缺陷，头像显示、流式回复截断、世界书预算裁剪、重试丢附件这些长期问题都已修复。',
+      '同时适配安卓智能手表与手机原生大屏的高中课程表应用，支持设备形态自动识别与手动切换、70%–140% 全局控件无损缩放、单双周独立开关、同类课自动同步教室与老师、5 步新手引导，以及轻量公告与更新检查。核心课表数据 100% 本地存储，零广告、零音频响铃权限，全面适配无物理返回键、无旋转表冠的全触屏手表。',
     status: '持续维护',
     tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android', 'MIT'],
     meta: [
       { k: '平台', v: 'Android 7.0+' },
-      { k: '最新版本', v: 'v2.1.3' },
+      { k: '最新版本', v: 'v1.1.2' },
+      { k: '安装包', v: '1.31 MB' },
+      { k: '更新于', v: '2026-11-29' },
+      { k: '协议', v: 'MIT' },
+      { k: '形态', v: '手表 / 手机双端' },
+    ],
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/5h1iky/LumiClass' },
+      { label: '下载 APK', href: 'https://github.com/5h1iky/LumiClass/releases' },
+    ],
+    highlights: [
+      '双形态原生界面：手机大屏 UI 与手表全屏触屏 UI 自动识别，支持手动切换与表壳预览',
+      '全局无损缩放：70%–140% 控件缩放、80%–130% 独立字号、圆表安全边距，长按顶栏 2.5s 复位',
+      '可扩展主题模板：流光极光与纯黑 OLED 极简黑白灰，内置 5 步首次启动新手引导',
+      '贴合高中作息：单双周独立开关、同类课自动同步教室与老师、临时调休与考试倒计时',
+      '完全本地存储：支持 JSON 导入导出备份，零广告、零响铃权限，可选课前静音轻震',
+    ],
+    shots: null,
+  },
+
+  {
+    name: 'SAChat',
+    subname: 'Simple-Ai-Chat',
+    summary: '一个轻量、开源、纯本地的 Android AI 聊天应用。',
+    description:
+      '支持自定义 API Key 接入任意 OpenAI 兼容接口，也内置了免费模型，不需要密钥就能直接开始对话。功能上做得比较深：结构化角色卡有 27 个字段，世界设定对标 SillyTavern（整词匹配、正则触发、次级关键词 AND/ANY/NOT、触发概率、token 预算），还能直接导入导出酒馆生态的 JSON 和 TavernV2V3 PNG 角色卡。数据全部存在本机，不上传任何服务器。v2.1.5 累计按两轮审计报告完成百余项缺陷修复，覆盖流式思维链解析、V3 PNG 角色卡导入与本地会话库原子写入容错。',
+    status: '持续维护',
+    tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android', 'MIT'],
+    meta: [
+      { k: '平台', v: 'Android 7.0+' },
+      { k: '最新版本', v: 'v2.1.5' },
       { k: '安装包', v: '14.98 MB' },
-      { k: '更新于', v: '2026-10-10' },
+      { k: '更新于', v: '2026-10-24' },
       { k: '协议', v: 'MIT' },
       { k: '界面语言', v: '中文 / English' },
     ],
@@ -249,9 +279,9 @@ export const projects = [
     tags: ['Electron', 'JavaScript', 'Windows', '桌面工具', 'Apache-2.0'],
     meta: [
       { k: '平台', v: 'Windows' },
-      { k: '最新版本', v: 'v0.3.1' },
-      { k: '安装包', v: '89.75 MB' },
-      { k: '更新于', v: '2026-10-17' },
+      { k: '最新版本', v: 'v0.3.4' },
+      { k: '安装包', v: '89.76 MB' },
+      { k: '更新于', v: '2026-11-05' },
       { k: '协议', v: 'Apache-2.0' },
       { k: '实时定位', v: '无（刻意不做）' },
     ],
@@ -397,10 +427,17 @@ export const downloads = {
       items: [
         {
           name: '腕上音符',
-          size: '6.27 MB',
-          date: '2026-10-17',
-          note: 'v0.8.3',
+          size: '7.03 MB',
+          date: '2026-12-27',
+          note: 'v0.9.5fix1',
           file: 'https://github.com/5h1iky/wanshang-yinfu/releases',
+        },
+        {
+          name: '拾光课表',
+          size: '1.31 MB',
+          date: '2026-11-29',
+          note: 'v1.1.2',
+          file: 'https://github.com/5h1iky/LumiClass/releases',
         },
         {
           name: '腕能图库',
@@ -412,8 +449,8 @@ export const downloads = {
         {
           name: 'SAChat',
           size: '14.98 MB',
-          date: '2026-10-10',
-          note: 'v2.1.3',
+          date: '2026-10-24',
+          note: 'v2.1.5',
           file: 'https://github.com/5h1iky/Simple-Ai-Chat/releases',
         },
       ],
@@ -493,7 +530,7 @@ export const contacts = {
       platform: 'B站',
       handle: '明日awo',
       href: 'https://space.bilibili.com/432122433',
-      note: '2,588 关注者',
+      note: '2,628 关注者',
     },
     {
       platform: 'osu!',
