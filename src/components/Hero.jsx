@@ -1,163 +1,243 @@
+import { useRef } from 'react'
 import { hero, sections } from '../data/profile.js'
 import Icon from './Icon.jsx'
 import { idOf } from './Section.jsx'
 
-/* 首屏。
-   文字内容在 src/data/profile.js 的 hero 里改。
+/* MD3E 表现力 Bento 首屏（含开屏弹簧编排 + 逐字弹性入场 + 指针聚光 + 动态几何水印）。
+   文字、最近在做、统计数据全部来自 src/data/profile.js 的 hero 对象。 */
 
-   ── 版面为什么是这样 ──────────────────────────────────────────────
-   刻意避开了「大标题居中 + 渐变文字 + 两个按钮」这个个人主页的默认模板：
-   那种排法把首屏的全部注意力交给一句 slogan，而这里其实没 slogan 可写。
-
-   改成左右分栏：
-     左边 = 我是谁、在做什么（文字，占 7 列）
-     右边 = 最近在做的三件事（等宽列表，占 5 列，是一份真实的状态清单）
-   再往下压一条三格统计，把「4 个开源项目 / 2 个手表应用 / 16 个关卡」
-   这个量级直接摆在首屏，比任何形容词都有说服力。
-
-   三格的数字和"核对于"日期都来自 profile.js 的 hero.stats，改那里即可。 */
-
-// 大标题的入场延时，按出场顺序递增（毫秒）
-const D = [0, 70, 140, 210, 280]
+// 三张统计卡各自使用不同的 MD3E Tonal 容器角色，形成活泼而克制的色阶节奏
+const STAT_STYLES = [
+  {
+    card: 'bg-primary-container/55 border-primary/25 hover:border-primary/50',
+    label: 'text-on-primary-container/80',
+    value: 'text-on-primary-container',
+    note: 'text-on-primary-container/75',
+    badge: 'bg-primary/20',
+  },
+  {
+    card: 'bg-secondary-container/65 border-secondary/25 hover:border-secondary/50',
+    label: 'text-on-secondary-container/80',
+    value: 'text-on-secondary-container',
+    note: 'text-on-secondary-container/75',
+    badge: 'bg-secondary/20',
+  },
+  {
+    card: 'bg-tertiary-container/55 border-tertiary/25 hover:border-tertiary/50',
+    label: 'text-on-tertiary-container/80',
+    value: 'text-on-tertiary-container',
+    note: 'text-on-tertiary-container/75',
+    badge: 'bg-tertiary/20',
+  },
+]
 
 export default function Hero() {
+  const stageRef = useRef(null)
+
+  // 轻量指针跟随聚光：仅更新卡片自身的 CSS 变量，不触发 React 重渲染
+  const onStageMove = (e) => {
+    const el = stageRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    el.style.setProperty('--hx', `${e.clientX - rect.left}px`)
+    el.style.setProperty('--hy', `${e.clientY - rect.top}px`)
+  }
+
+  const chars = Array.from(hero.name || '')
+
   return (
     <section
       id={idOf(sections, 'hero', 'top')}
-      className="relative scroll-mt-16 pt-28 pb-4 sm:pt-36"
+      className="relative z-10 scroll-mt-24 pt-24 pb-6 sm:pt-32 sm:pb-10"
     >
-      {/* 首屏底部压一层渐隐，让氛围层（Backdrop）自然过渡到正文区，
-          不然极光的中段会在作品区边缘显得突兀。
-          这一层是"衔接"用的，本身不是装饰，所以用底色渐变而不是又加一团光。 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-full -z-10 h-40"
-        style={{
-          background:
-            'linear-gradient(to bottom, color-mix(in oklab, var(--color-ground) 60%, transparent), transparent)',
-        }}
-      />
-
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* ── 左边：名字 + 一句话 + 按钮 ── */}
-          <div className="lg:col-span-7">
-            {hero.label ? (
-              <p className="spec text-fg-muted rise mb-5" style={{ animationDelay: `${D[0]}ms` }}>
-                {hero.label}
-              </p>
-            ) : null}
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+          {/* ── 左侧主舞台：表现力 Bento 卡片 ── */}
+          <div
+            ref={stageRef}
+            onMouseMove={onStageMove}
+            className="group/stage m3-card m3-pop relative overflow-hidden p-7 sm:p-10 lg:col-span-7"
+            style={{ animationDelay: '40ms' }}
+          >
+            {/* 柔和指针聚光（hover 时浮现） */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/stage:opacity-100"
+              style={{
+                background:
+                  'radial-gradient(420px circle at var(--hx, 50%) var(--hy, 40%), color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 65%)',
+              }}
+            />
 
-            {/* 名字。
-                ⚠️ leading-[1.1] 不要再收紧。名字里有「y」这种带下伸部的字母，
-                行高小于 1 时尾巴会被裁掉（浅色/深色、不同系统字体都会中招）。 */}
-            <h1
-              className="text-display rise leading-[1.1] font-semibold tracking-[-0.03em]"
-              style={{ animationDelay: `${D[1]}ms` }}
+            {/* MD3E 标志性动态花瓣几何水印（缓慢旋转呼吸） */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 240 240"
+              className="scallop-float text-primary/14 pointer-events-none absolute -top-14 -right-14 h-56 w-56 sm:h-68 sm:w-68"
+              fill="currentColor"
             >
-              {hero.name}
-            </h1>
+              <path d="M120 22c14 0 21 15 34 20s29-4 39 6 1 26 6 39 20 20 20 33-15 21-20 34 4 29-6 39-26 1-39 6-20 20-34 20-21-15-34-20-29 4-39-6-1-26-6-39-20-20-20-34 15-21 20-33-4-29 6-39 26-1 39-6 20-20 34-20Z" />
+            </svg>
 
-            {hero.intro ? (
-              <p
-                className="text-fg-soft rise mt-6 max-w-xl text-base leading-relaxed"
-                style={{ animationDelay: `${D[2]}ms` }}
-              >
-                {hero.intro}
-              </p>
-            ) : null}
+            <div className="relative">
+              {hero.label ? (
+                <div
+                  className="bg-tertiary-container text-on-tertiary-container m3-pop mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5"
+                  style={{ animationDelay: '100ms' }}
+                >
+                  <Icon
+                    name="sparkle"
+                    className="sparkle-pop h-3.5 w-3.5 shrink-0"
+                    style={{ animationDelay: '220ms' }}
+                  />
+                  <span className="spec font-semibold">{hero.label}</span>
+                </div>
+              ) : null}
 
-            {/* 按钮 */}
-            {hero.buttons?.length ? (
-              <div
-                className="rise mt-8 flex flex-wrap items-center gap-3"
-                style={{ animationDelay: `${D[3]}ms` }}
+              {/* 逐字弹簧升起 + 柔光流转大标题
+                  ⚠️ leading-[1.14] 与 pb-1 保留下伸字母（y）空间，防止 overflow-hidden 裁切 */}
+              <h1
+                aria-label={hero.name}
+                className="text-display leading-[1.14] font-extrabold tracking-[-0.035em]"
               >
-                {hero.buttons.map((btn) => (
-                  <a
-                    key={btn.href}
-                    href={btn.href}
-                    {...(btn.href.startsWith('http')
-                      ? { target: '_blank', rel: 'noreferrer' }
-                      : {})}
-                    className={
-                      btn.style === 'primary'
-                        ? 'bg-accent text-on-accent rounded-md px-4 py-2 text-small font-medium transition-[filter] duration-150 hover:brightness-110'
-                        : 'border-hair text-fg-soft hover:border-fg-muted hover:text-fg rounded-md border px-4 py-2 text-small font-medium transition-colors duration-150'
-                    }
-                  >
-                    {btn.label}
-                  </a>
-                ))}
-              </div>
-            ) : null}
+                <span className="inline-flex overflow-hidden pb-1">
+                  {chars.map((ch, idx) => (
+                    <span
+                      key={`${ch}-${idx}`}
+                      aria-hidden="true"
+                      className="char-spring title-expressive cursor-default"
+                      style={{ animationDelay: `${150 + idx * 45}ms` }}
+                    >
+                      {ch === ' ' ? '\u00A0' : ch}
+                    </span>
+                  ))}
+                </span>
+              </h1>
+
+              {hero.intro ? (
+                <p
+                  className="text-on-surface-variant rise mt-4 max-w-xl text-base leading-relaxed sm:text-[1.0625rem]"
+                  style={{ animationDelay: '340ms' }}
+                >
+                  {hero.intro}
+                </p>
+              ) : null}
+
+              {hero.buttons?.length ? (
+                <div
+                  className="rise mt-8 flex flex-wrap items-center gap-3"
+                  style={{ animationDelay: '430ms' }}
+                >
+                  {hero.buttons.map((btn) => (
+                    <a
+                      key={btn.href}
+                      href={btn.href}
+                      {...(btn.href.startsWith('http')
+                        ? { target: '_blank', rel: 'noreferrer' }
+                        : {})}
+                      className={
+                        btn.style === 'primary'
+                          ? 'group m3-pill bg-primary text-on-primary inline-flex items-center gap-2 px-6 py-3 text-small font-semibold shadow-sm hover:brightness-105'
+                          : 'group m3-pill bg-secondary-container text-on-secondary-container hover:bg-primary-container hover:text-on-primary-container inline-flex items-center gap-2 px-6 py-3 text-small font-semibold'
+                      }
+                    >
+                      <span>{btn.label}</span>
+                      <Icon
+                        name={btn.style === 'primary' ? 'arrowRight' : 'download'}
+                        className="h-4 w-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1"
+                      />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
 
-          {/* ── 右边：最近在做 ──
-              这是一份真实的状态清单，不是装饰。想改内容去 profile.js 的 hero.now。
-              在手机上它会排到名字下面，保持单列，不会挤。 */}
+          {/* ── 右侧状态卡：最近在做 ── */}
           {hero.now?.length ? (
             <div
-              className="rise lg:col-span-5 lg:pt-10"
-              style={{ animationDelay: `${D[2]}ms` }}
+              className="m3-card m3-pop flex flex-col justify-between p-6 sm:p-7 lg:col-span-5"
+              style={{ animationDelay: '150ms' }}
             >
-              <div className="panel rounded-lg">
-                <div className="border-hair flex items-center gap-2 border-b px-4 py-3">
-                  <span className="bg-accent h-1.5 w-1.5 rounded-full" />
-                  <span className="spec text-fg-soft">最近在做</span>
+              <div>
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2.5">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="live-ping bg-primary absolute inline-flex h-full w-full rounded-full" />
+                      <span className="bg-primary relative inline-flex h-2.5 w-2.5 rounded-full" />
+                    </span>
+                    <span className="text-on-surface text-small font-bold">最近在做</span>
+                  </div>
+                  <span className="bg-surface-container-high text-on-surface-variant spec rounded-full px-2.5 py-1">
+                    ACTIVE
+                  </span>
                 </div>
 
-                <ul className="divide-hair divide-y">
-                  {hero.now.map((item) => (
-                    <li key={item.text}>
+                <ul className="space-y-2.5">
+                  {hero.now.map((item, idx) => (
+                    <li
+                      key={item.text}
+                      className="rise"
+                      style={{ animationDelay: `${260 + idx * 75}ms` }}
+                    >
                       <a
                         href={item.href || '#work'}
-                        className="group hover:bg-raised flex items-center justify-between gap-3 px-4 py-3 transition-colors duration-150"
+                        className="group bg-surface-container-low hover:bg-surface-container-high flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] hover:-translate-y-0.5 hover:rounded-3xl"
                       >
-                        <span className="text-small text-fg truncate">{item.text}</span>
-                        <span className="flex shrink-0 items-center gap-2">
+                        <span className="text-on-surface text-small truncate font-semibold">
+                          {item.text}
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2.5">
                           {item.note ? (
-                            <span className="spec text-fg-muted">{item.note}</span>
+                            <span className="bg-primary-container/80 text-on-primary-container spec rounded-full px-2.5 py-0.5 font-semibold">
+                              {item.note}
+                            </span>
                           ) : null}
-                          <Icon
-                            name="arrowRight"
-                            className="text-fg-muted group-hover:text-accent h-3.5 w-3.5 transition-colors duration-150"
-                          />
+                          <span className="bg-surface-container-highest text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary flex h-7 w-7 items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0.5 group-hover:scale-110">
+                            <Icon name="arrowRight" className="h-3.5 w-3.5" />
+                          </span>
                         </span>
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
+
+              {hero.statsChecked ? (
+                <p className="spec text-outline mt-5 text-right">
+                  数据核对于 {hero.statsChecked}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </div>
 
-        {/* ── 底部三格统计 ──
-            数字必须是真的。来源与核对日期写在下面那行小字里，
-            不要删掉日期——不然过一阵就会变成看起来像实时数据的假数字。 */}
+        {/* ── 底部三格 MD3E Bento 统计卡 ── */}
         {hero.stats?.length ? (
-          <div className="rise mt-14 sm:mt-16" style={{ animationDelay: `${D[4]}ms` }}>
-            <dl className="border-hair grid grid-cols-1 border-t sm:grid-cols-3">
-              {hero.stats.map((s, i) => (
+          <dl className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:grid-cols-3 sm:gap-5">
+            {hero.stats.map((s, i) => {
+              const st = STAT_STYLES[i % STAT_STYLES.length]
+              return (
                 <div
                   key={s.label}
-                  className={`border-hair py-5 sm:py-6 ${
-                    i > 0 ? 'border-t sm:border-t-0 sm:border-l sm:pl-6' : ''
-                  }`}
+                  className={`group m3-pop relative overflow-hidden rounded-[28px] border p-6 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:scale-[1.015] ${st.card}`}
+                  style={{ animationDelay: `${260 + i * 95}ms` }}
                 >
-                  <dt className="spec text-fg-muted">{s.label}</dt>
-                  <dd className="num mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-5 -bottom-5 h-20 w-20 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-125 group-hover:rounded-2xl group-hover:rotate-45 ${st.badge}`}
+                  />
+                  <dt className={`spec font-semibold ${st.label}`}>{s.label}</dt>
+                  <dd
+                    className={`num mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${st.value}`}
+                  >
                     {s.value}
                   </dd>
-                  <dd className="text-fg-muted mt-1 text-small">{s.note}</dd>
+                  <dd className={`mt-1.5 text-small font-medium ${st.note}`}>{s.note}</dd>
                 </div>
-              ))}
-            </dl>
-            {hero.statsChecked ? (
-              <p className="spec text-fg-muted mt-3">核对于 {hero.statsChecked}</p>
-            ) : null}
-          </div>
+              )
+            })}
+          </dl>
         ) : null}
       </div>
     </section>
